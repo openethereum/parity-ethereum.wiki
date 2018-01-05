@@ -1,3 +1,14 @@
+# Archived Wiki
+
+**Note**: You are reading an archived wiki article. Everything below this note might be **outdated**.
+
+Find the latest **Parity Ethereum documentation** here: [paritytech.github.io/wiki](https://paritytech.github.io/wiki)
+
+To contribute to the documentation, feel free to submit pull-requests: [github.com/paritytech/wiki](https://github.com/paritytech/wiki)
+
+---
+
+
 ### Example ("Dream") API Usage
 
 ```js
@@ -49,7 +60,7 @@ broadcastWatch.arrived(function(m)
 
 ### Basic operation
 
-`post` takes a JSON object containing four key parameters: 
+`post` takes a JSON object containing four key parameters:
 
 ```js
 shh.post({ "topic": t, "payload": p, "ttl": ttl, "workToProve": work });

@@ -1,3 +1,14 @@
+# Archived Wiki
+
+**Note**: You are reading an archived wiki article. Everything below this note might be **outdated**.
+
+Find the latest **Parity Ethereum documentation** here: [paritytech.github.io/wiki](https://paritytech.github.io/wiki)
+
+To contribute to the documentation, feel free to submit pull-requests: [github.com/paritytech/wiki](https://github.com/paritytech/wiki)
+
+---
+
+
 When coming from Geth, be aware that the `--geth` option provides you with the highest degree of compatibility to Geth's behaviour, even at the cost of speed, security, functionality and standardisation.
 
 ### Parity version 1.3 and above (Snapshot sync)

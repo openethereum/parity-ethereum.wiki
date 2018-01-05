@@ -1,3 +1,14 @@
+# Archived Wiki
+
+**Note**: You are reading an archived wiki article. Everything below this note might be **outdated**.
+
+Find the latest **Parity Ethereum documentation** here: [paritytech.github.io/wiki](https://paritytech.github.io/wiki)
+
+To contribute to the documentation, feel free to submit pull-requests: [github.com/paritytech/wiki](https://github.com/paritytech/wiki)
+
+---
+
+
 # Overview
 
 The Parity team has a simple content hash to github repo (and/or url) [mapping contract](https://github.com/paritytech/contracts/blob/master/GithubHint.sol) available. Parity has the ability to, given the content hash, do a reverse lookup against the contract and to retrieve the associated data.

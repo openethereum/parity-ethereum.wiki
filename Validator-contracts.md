@@ -1,3 +1,14 @@
+# Archived Wiki
+
+**Note**: You are reading an archived wiki article. Everything below this note might be **outdated**.
+
+Find the latest **Parity Ethereum documentation** here: [paritytech.github.io/wiki](https://paritytech.github.io/wiki)
+
+To contribute to the documentation, feel free to submit pull-requests: [github.com/paritytech/wiki](https://github.com/paritytech/wiki)
+
+---
+
+
 # Majority List
 
 This contract starts with an initial set of validators supporting each other. Validator can add or remove support given to as many addresses as they want. If an address is supported by more than a half of validators then it becomes a validator, similarly if support for a validator falls below a half then they are removed.

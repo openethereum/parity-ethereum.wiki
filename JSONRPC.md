@@ -1,3 +1,14 @@
+# Archived Wiki
+
+**Note**: You are reading an archived wiki article. Everything below this note might be **outdated**.
+
+Find the latest **Parity Ethereum documentation** here: [paritytech.github.io/wiki](https://paritytech.github.io/wiki)
+
+To contribute to the documentation, feel free to submit pull-requests: [github.com/paritytech/wiki](https://github.com/paritytech/wiki)
+
+---
+
+
 # JSON RPC API
 
 [JSON](http://json.org/) is a lightweight data-interchange format. It can represent numbers, strings, ordered sequences of values, and collections of name/value pairs.
@@ -30,8 +41,8 @@ When encoding **UNFORMATTED DATA** (byte arrays, account addresses, hashes, byte
 Aside from `DATA` and `QUANTITIES`, there are also normative JSON types, which we describe as `STR` (strings) and `INT` (integer numbers).
 
 ## Enabled APIs (default)
-As documented in the options, available under `parity --help` not all API's are exposed by default. However you can simply enable them by running parity with the flag: 
-`--jsonrpc-apis APIS `                  
+As documented in the options, available under `parity --help` not all API's are exposed by default. However you can simply enable them by running parity with the flag:
+`--jsonrpc-apis APIS `
 > _Specify the APIs available through the JSONRPC interface. APIS is a comma-delimited list of API name. Possible name are all, safe, web3, eth, net, personal, parity, parity_set, traces, rpc, parity_accounts, signer. You can also disable a specific API by putting '-' in the front: all,-personal._
 
 **default**: web3,eth,pubsub,net,parity,parity_pubsub,traces,rpc,secretstore.

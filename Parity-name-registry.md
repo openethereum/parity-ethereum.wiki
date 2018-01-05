@@ -1,3 +1,14 @@
+# Archived Wiki
+
+**Note**: You are reading an archived wiki article. Everything below this note might be **outdated**.
+
+Find the latest **Parity Ethereum documentation** here: [paritytech.github.io/wiki](https://paritytech.github.io/wiki)
+
+To contribute to the documentation, feel free to submit pull-requests: [github.com/paritytech/wiki](https://github.com/paritytech/wiki)
+
+---
+
+
 # Overview
 
 The Parity name registry is an easy way to lookup and address with a human-readable key. Internally to Parity it is the only contract address that is hardcoded for a specific network, i.e. Parity is configured out of the box to provide the address for the Registry when configured to run on either the Ethereum Homestead or Morden networks.

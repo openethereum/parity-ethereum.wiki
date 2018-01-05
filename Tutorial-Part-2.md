@@ -1,3 +1,14 @@
+# Archived Wiki
+
+**Note**: You are reading an archived wiki article. Everything below this note might be **outdated**.
+
+Find the latest **Parity Ethereum documentation** here: [paritytech.github.io/wiki](https://paritytech.github.io/wiki)
+
+To contribute to the documentation, feel free to submit pull-requests: [github.com/paritytech/wiki](https://github.com/paritytech/wiki)
+
+---
+
+
 **This is the second part of the Dapp Tutorial.** We assume you're familiar with the content of the past chapter.
 
 [⟵ 1st Part](https://github.com/paritytech/parity/wiki/Tutorial-Part-1) | [3rd Part ⟶](https://github.com/paritytech/parity/wiki/Tutorial-Part-3)

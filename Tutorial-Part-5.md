@@ -1,3 +1,14 @@
+# Archived Wiki
+
+**Note**: You are reading an archived wiki article. Everything below this note might be **outdated**.
+
+Find the latest **Parity Ethereum documentation** here: [paritytech.github.io/wiki](https://paritytech.github.io/wiki)
+
+To contribute to the documentation, feel free to submit pull-requests: [github.com/paritytech/wiki](https://github.com/paritytech/wiki)
+
+---
+
+
 **This is the fifth part of the Dapp Tutorial.** We assume you're familiar with the content of the past chapters.
 
 [⟵ 4th Part](https://github.com/paritytech/parity/wiki/Tutorial-Part-4) | [6th Part ⟶](https://github.com/paritytech/parity/wiki/Tutorial-Part-6)
@@ -140,7 +151,7 @@ Next we'll use that function rather than calling the `bonds.post` directly. the 
 onClick={this.give.bind(this)}
 ```
 
-Finally, we'll actually display the transaction status in an `Rspan` element. Add this extra line to the end of the element's HTML, right before the final `</div>`: 
+Finally, we'll actually display the transaction status in an `Rspan` element. Add this extra line to the end of the element's HTML, right before the final `</div>`:
 
 ```
 <Rspan>{this.state.current && this.state.current.map(JSON.stringify)}</Rspan>

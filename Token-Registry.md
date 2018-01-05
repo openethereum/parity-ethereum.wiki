@@ -1,3 +1,14 @@
+# Archived Wiki
+
+**Note**: You are reading an archived wiki article. Everything below this note might be **outdated**.
+
+Find the latest **Parity Ethereum documentation** here: [paritytech.github.io/wiki](https://paritytech.github.io/wiki)
+
+To contribute to the documentation, feel free to submit pull-requests: [github.com/paritytech/wiki](https://github.com/paritytech/wiki)
+
+---
+
+
 In a previous article on [[Token Deployment]], we created _Teh Coin_ [TEH]. Now, creating your own [token](Tokens) is a nice thing to do. However, it would be nice if _all_ Parity Ethereum users could see and use your token in the wallet by default. Therefore, we need to register our token with the **Token Registry** DApp. Navigate to Applications in your wallet and find the Token Registry. If it's not displayed by default, use the _Edit_ button on top to toggle visibility of displayed DApps.
 
 ![dapps-tokendeploy-5](./images/dapps-tokendeploy-5.png)

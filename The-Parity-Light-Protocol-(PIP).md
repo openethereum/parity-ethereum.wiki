@@ -1,3 +1,14 @@
+# Archived Wiki
+
+**Note**: You are reading an archived wiki article. Everything below this note might be **outdated**.
+
+Find the latest **Parity Ethereum documentation** here: [paritytech.github.io/wiki](https://paritytech.github.io/wiki)
+
+To contribute to the documentation, feel free to submit pull-requests: [github.com/paritytech/wiki](https://github.com/paritytech/wiki)
+
+---
+
+
 # The Parity Light Protocol
 
 This is a proposal/WIP for a robust, efficient, and future-proof light client protocol for ethereum-like chains.
@@ -7,7 +18,7 @@ Although inspired by Zsolt Felfoldi's [LES](https://github.com/zsfelfoldi/go-eth
 
 Our goal is to create a protocol which is compatible with varying degrees of "lightness", from clients which store almost nothing to those which store almost everything. The protocol should allow verifiable on-demand data fetching efficiently, with the goal that any given request should require no more than one or two round-trips to the network.
 
-## Previous Work 
+## Previous Work
 
 LES introduces a few enhancements over the ETH full node protocol towards this end. The first of these is the Canonical Hash Trie (CHT) which maps historical block numbers to their canonical hashes in a merkle trie. This allows us to discard the block headers themselves in favor of a trie root which encompasses the accumulation of their hashes and to fetch proofs that a specific block hash is in fact the one we verified earlier.
 
@@ -56,7 +67,7 @@ Type definitions:
 Request::Headers {
     ID: 0
     Inputs:
-        Loose(H256 | U) // start 
+        Loose(H256 | U) // start
         U // skip
         U // max
         bool // reverse
@@ -70,8 +81,8 @@ Request::HeaderProof {
     Inputs:
         Loose(U) // block number
     Outputs:
-        [[U8]] // merkle inclusion proof from CHT 
-        H256 reusable_as(0) // hash 
+        [[U8]] // merkle inclusion proof from CHT
+        H256 reusable_as(0) // hash
         U // td
 }
 
@@ -234,7 +245,7 @@ The rate of recharge (in credits) of our local credits per second.
 # PIPv1 Messages:
 
 ## Handshake
-**Status**: 
+**Status**:
 [`+0x00`, [`key_0`, `value_0`], [`key_1`, `value_1`], ...] Inform a peer of the sender's current state. This message should be sent _after_ the initial handshake and _prior_ to any PIP related messages. The following keys should be present (except the optional ones) in order to be accepted by a PIP/1 node: (value types are noted after the key string)
 
 * "protocolVersion" `P`: is 1 for the PIPV1 protocol version.
@@ -256,7 +267,7 @@ If any of the flow control keys are missing, this peer is not a server and canno
 **Announcement**
 [`+0x01`, `headHash`: `B_32`, `headNum`: `U`, `headTd`: `U`, `reorgDepth`: `U`, [`key_1`: `val_1`], [`key_2: `val_2`], ...]
 
-Announce a new chain head, along with a reorganization depth to the common ancestor of the new head and the last announced head. Also update any of the key-value pairs given in the handshake. 
+Announce a new chain head, along with a reorganization depth to the common ancestor of the new head and the last announced head. Also update any of the key-value pairs given in the handshake.
 
 ## Request-response
 **Request**:
@@ -277,7 +288,7 @@ A response to a set of requests. The request ID must correspond to the request I
 
 Send a remote peer new request credits parameters: a new maximum, rate of recharge per second, and cost table.
 
-A peer receiving this packet should respond with an `AcknowledgeUpdate` packet. Requests sent before the acknowledgement is received will be served under the old parameters. 
+A peer receiving this packet should respond with an `AcknowledgeUpdate` packet. Requests sent before the acknowledgement is received will be served under the old parameters.
 
 When the acknowledgement is received, recharge will be applied to the old parameters and then a transition will be made to the new parameters, preserving ratio of held credits to maximum credits rounding down to the nearest whole number. If an acknowledgement is not received in a timely manner (implementation specific), the remote peer is likely to be disconnected.
 

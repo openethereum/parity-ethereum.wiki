@@ -1,4 +1,15 @@
-The Parity Secret Store is core technology that enables distributed key generation, distributed key storage and threshold retrieval according to blockchain permissions. Secret store is a set of computers (aka key servers), which are running the Parity Ethereum client in special mode. Secret store can be used to distributively generate a server-side key pair, without revealing the secret portion of this key pair to any individual key server. Implementation is based on [ECDKG: A Distributed Key Generation Protocol Based on Elliptic Curve Discrete Logarithm](http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.124.4128&rank=1). 
+# Archived Wiki
+
+**Note**: You are reading an archived wiki article. Everything below this note might be **outdated**.
+
+Find the latest **Parity Ethereum documentation** here: [paritytech.github.io/wiki](https://paritytech.github.io/wiki)
+
+To contribute to the documentation, feel free to submit pull-requests: [github.com/paritytech/wiki](https://github.com/paritytech/wiki)
+
+---
+
+
+The Parity Secret Store is core technology that enables distributed key generation, distributed key storage and threshold retrieval according to blockchain permissions. Secret store is a set of computers (aka key servers), which are running the Parity Ethereum client in special mode. Secret store can be used to distributively generate a server-side key pair, without revealing the secret portion of this key pair to any individual key server. Implementation is based on [ECDKG: A Distributed Key Generation Protocol Based on Elliptic Curve Discrete Logarithm](http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.124.4128&rank=1).
 
 The same secret can be used later to encrypt some confidential data. To encrypt some confidential document, you could:
 - in addition to server-side key, use command-line tools to generate document key (see below);
@@ -54,7 +65,7 @@ self_secret = "6c26a76e9b31048d170873a791401c7e799a11f0cefc0171cc31a49800967509"
 nodes = ["cac6c205eb06c8308d65156ff6c862c62b000b8ead121a4455a8ddeff7248128d895692136f240d5d1614dc7cc4147b1bd584bd617e30560bb872064d09ea325@127.0.0.1:8085", "6b8d9b9ecde2f0d8c7b2685dd10d181000fa0b26462674dece3096488d6b8d6e3c0e4e1262e3f0eb3b997783b3d6471c281905c5fafeb7908f3aeb7326274db6@127.0.0.1:8087"]
 ```
 
-In each configuration file change:  
+In each configuration file change:
 - `self_secret` is the private key of this key server
 - `nodes` are identifiers of all other key servers of this secret store in the form KEY_SERVER_PUBLIC@IP_ADDR:PORT
 
