@@ -4,4 +4,4 @@ Parity is an Ethereum client, written from the ground-up for correctness-verifia
 
 The full **Parity Ethereum documentation** can be found here: [paritytech.github.io/wiki](https://paritytech.github.io/wiki).
 
-To contribute to the documentation, feel free to submit pull-requests: [github.com/paritytech/wiki](https://github.com/paritytech/wiki). For questions and comments please write to [info@parity.io](info@parity.io).
+To contribute to the documentation, feel free to submit pull-requests: [github.com/paritytech/wiki](https://github.com/paritytech/wiki). For questions and comments please write to info@parity.io.
