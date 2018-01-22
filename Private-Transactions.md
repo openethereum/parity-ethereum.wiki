@@ -1,0 +1,144 @@
+1) Solution's description
+1.1) Overall system architecture
+Private transactions system implements a solution allowing to store, modify and view encrypted data (state) using Ethereum blokchain. 
+The system contains the following major components.
+- Parity nodes. Among them the special nodes Validators are specified, which are used for validating the private transactions. The system uses special message with encrypted data in order to communicate between nodes.
+- Private contract. A special contract describing business logic of the system, storing encrypted data and specifying validators. By nature it's a regular smart contract publicly available. The only difference is encrypted state (set in constructor). Once the contract's is deployed the only changes available for its state are approved by validators. The example of such contract can be found: _TBD_LINK_
+- Secret store nodes. Deployed secret store used for creating and providing access to the key. With every private contract one key is associated, which used to encrypt all data (state and messages)
+- Permissioning contract. A special contract deployed in the registry (see details in setup chapter) specifying which nodes have access to contract's key
+Example system shown below. Nodes A and C have access to the contract's key. Node C is specified as validator for the system.
+
+
+1.2) Flow description
+In order to modify the encrypted state of the private contract the user needs to:
+
+1.2.1) Compose a regular transaction for calling corresponding methods of the contract:
+For example:
+curl --data '{"method":"parity_composeTransaction","params":[{"from":"0xcf9e2287227c5cc5978e7bdbbdaf293fe4992a24","to":"0x52f5f1b8c785ab1c0e892b4c46b080fde9ad992b","data":"0xbc64b76d2a00000000000000000000000000000000000000000000000000000000000000"}],"id":1,"jsonrpc":"2.0"}' -H "Content-Type: application/json" -X POST localhost:8549
+
+1.2.2) Sign the transaction
+1.2.3) Send signed transaction using private_sendTransaction API method
+For example:
+curl --data '{"method":"private_sendTransaction","params":["0xf88407...1137"],"id":1,"jsonrpc":"2.0"}' -H "Content-Type: application/json" -X POST localhost:8549
+Where "0xf88407...1137" is the signed transaction created on the previous step
+
+The next flow is shown on the picture below:
+
+1.3) Current limitations:
+- Only one private transactions per block per contract allowed
+
+2) Setup of the private network
+The following steps need to be executed in order to setup the private network based on Parity:
+(Pre-requisite) Contracts registry must be deployed for the network
+
+2.1) Secret store permissioning contract should be added into contracts registry
+Example of the trivial permissioning contract is placed here: _TBD_LINK_
+The only requirement for such a contract is existing of 
+
+function checkPermissions(address user, bytes32 document) constant returns (bool) {} 
+
+in contract's ABI. It's up to the network administrator, how to define a logic for providing access to the keys inside this contract.
+
+2.2) Private contract should be deployed
+The example of the private contract can be found here: _TBD_LINK_
+In order to deploy the private contract:
+2.2.1) Regular transaction with contract's code should be composed and signed
+For example:
+curl --data '{"method":"parity_composeTransaction","params":[{"from":"0xcf9e2287227c5cc5978e7bdbbdaf293fe4992a24","data":"0x6060604052341561000f57600080fd5b60d88061001d6000396000f30060606040526000357c0100000000000000000000000000000000000000000000000000000000900463ffffffff1680630c55699c146046578063bc64b76d14607457600080fd5b3415605057600080fd5b60566098565b60405180826000191660001916815260200191505060405180910390f35b3415607e57600080fd5b6096600480803560001916906020019091905050609e565b005b60005481565b8060008160001916905550505600a165627a7a723058206acbdf4b15ca4c2d43e1b1879b830451a34f1e9d02ff1f2f394d8d857e79d2080029"}],"id":1,"jsonrpc":"2.0"}' -H "Content-Type: application/json" -X POST localhost:8549
+
+Where data parameter contains private contract
+The resulted transaction should be signed.
+
+2.2.2) Deployment transaction should be generated using Private API
+For example:
+curl --data '{"method":"private_composeDeploymentTransaction","params":["pending", "0xf9014203...ba4a30127e29774d15b1e12be", ["0x7ffbe3512782069be388f41be4d8eb350672d3a5"], "0x0"],"id":1,"jsonrpc":"2.0"}' -H "Content-Type: application/json" -X POST localhost:8549
+
+Where "0xf9014203...ba4a30127e29774d15b1e12be" is signed transaction created on previous step. 
+This method returns a deployment transaction, which should be signed as well.
+
+The detailed description of the parameters see in API section
+
+2.2.3) Deployment transaction should deployed on the blockchain
+The signed deployment transaction returned on the previous step should be deployed to the blockchain.
+
+For example using eth_sendRawTransaction method
+
+2.3) Permissions for the key associated with the private contract should be specified
+In order to obtain key id associated with the contract use corresponding Private API method (that can be called locally).
+For example:
+curl --data '{"method":"private_contract_key","params":["0x52f5f1b8c785ab1c0e892b4c46b080fde9ad992b"],"id":1,"jsonrpc":"2.0"}' -H "Content-Type: application/json" -X POST localhost:8549
+
+Where 0x52f5f1b8c785ab1c0e892b4c46b080fde9ad992b is contract's address returned in 2.2.2 step (see API description for details)
+
+After that the permissions for this key id should be set inside permissioning contract of secret store
+
+For the sample contract method function addKey(address[] users, bytes32 key) should be called with key id and list of the adressed required the permission to use the key
+
+3) Parity arguments
+All parameters required for using private transactions functionality provided as Parity launch parameters.
+
+--private-signer=[ACCOUNT]
+Account for signing public transaction created upon verified private transaction.
+
+--private-validators=[ACCOUNTS]
+List of the accounts used for validating private transactions. ACCOUNTS is a comma-delimited list of addresses.
+
+--private-account=[ACCOUNT]
+Account used for signing requests to secret store.
+
+--private-sstore-url=[URL]
+Secret store URL used for encrypting private transactions.
+
+--private-sstore-threshold=[NUM]
+Specify secret store threshold used for encrypting private transactions (see Secret Store documentation for details).
+
+--private-passwords=[FILE]...
+Path to the file containing passwords for unlocking accounts (signer, private account, validators)
+
+Example of usage:
+
+~/parity/parity --config "/chain/config.toml" --author "0x7ffbe3512782069be388f41be4d8eb350672d3a5" --engine-signer "0x7ffbe3512782069be388f41be4d8eb350672d3a5" --private-validators "0x7ffbe3512782069be388f41be4d8eb350672d3a5" --private-account "0x7ffbe3512782069be388f41be4d8eb350672d3a5" --private-sstore-url "http://secretstore:8082" --private-passwords "/parity/password.txt"
+
+
+4) RPC API
+Several RPC methods were added in order to access private transactions functionality. For usage private api has to be included into apis block in configuration:
+[rpc]
+apis = ["web3", "eth", "net", "personal", "parity", "parity_set", "traces", "rpc", "parity_accounts", "private"]
+
+Methods:
+private_composeDeploymentTransaction(num: BlockNumber, request: Bytes, validators: Vec<H160>, nonce: U256, gas_price: U256) -> PrivateTransactionReceiptAndTransaction
+Returns a transaction for deployment of the private contract. The transaction should be signed and sent for the deployment
+num: BlockNumber - 
+request: Bytes - signed transaction for contract's creation (in hex)
+validators: Vec<H160> - list of validator accounts for this contract
+gas_price: U256 - 
+
+Returning types:
+pub struct PrivateTransactionReceiptAndTransaction {
+	/// Receipt
+	pub receipt: PrivateTransactionReceipt,
+	/// Transaction
+	pub transaction: TransactionRequest,
+}
+
+pub struct PrivateTransactionReceipt {
+	/// Transaction Hash
+	pub transaction_hash: H256,
+	/// Private contract address
+	pub contract_address: Option<H160>,
+	/// Status code
+	pub status_code: u8,
+}
+
+
+private_sendTransaction(request: Bytes)
+Sends a private transaction (see Private Transactions Flow for details of implementation)
+request: Bytes - signed regular transaction (in hex)
+
+private_call(num: BlockNumber, request: CallRequest) -> Bytes
+View encrypted data of the private contract. The resulted call will be made internally
+num: BlockNumber
+request: CallRequest - signed regular transaction (in hex)
+
+private_contract_key(contract_address: H160) -> H256
+Returns key id associated with the deployed contract
