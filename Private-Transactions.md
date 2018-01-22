@@ -8,6 +8,7 @@ The system contains the following major components.
 - Permissioning contract. A special contract deployed in the registry (see details in setup chapter) specifying which nodes have access to contract's key
 Example system shown below. Nodes A and C have access to the contract's key. Node C is specified as validator for the system.
 
+SolutionImage.png
 
 1.2) Flow description
 In order to modify the encrypted state of the private contract the user needs to:
@@ -23,6 +24,8 @@ curl --data '{"method":"private_sendTransaction","params":["0xf88407...1137"],"i
 Where "0xf88407...1137" is the signed transaction created on the previous step
 
 The next flow is shown on the picture below:
+
+FlowImage.png
 
 1.3) Current limitations:
 - Only one private transactions per block per contract allowed
