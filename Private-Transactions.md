@@ -68,23 +68,22 @@ The result transaction should be signed.
 Where "0xf9014203...ba4a30127e29774d15b1e12be" is signed transaction created on previous step. 
 This method returns a deployment transaction, which should be signed as well.
 
-The detailed description of the parameters see in API section
+The detailed description of the parameters see in API section.
 
 2.3) Deployment transaction should deployed on the blockchain
 The signed deployment transaction returned on the previous step should be deployed to the blockchain.
 
 For example, using eth_sendRawTransaction method.
 
-3) Permissions for the key associated with the private contract should be specified
+3) Permissions for the key associated with the private contract should be specified.
 In order to obtain key id associated with the contract use corresponding Private API method (that can be called locally):
 
 `curl --data '{"method":"private_contract_key","params":["0x52f5f1b8c785ab1c0e892b4c46b080fde9ad992b"],"id":1,"jsonrpc":"2.0"}' -H "Content-Type: application/json" -X POST localhost:8549`
 
-Where 0x52f5f1b8c785ab1c0e892b4c46b080fde9ad992b is contract's address returned in 2.2 step (see API description for details)
+Where 0x52f5f1b8c785ab1c0e892b4c46b080fde9ad992b is contract's address returned in 2.2 step (see API description for details).
 
-After that the permissions for this key id should be set inside permissioning contract of secret store
-
-For the sample contract method function `addKey(address[] users, bytes32 key)` should be called with key id and list of the adresses required the permission to use the key
+After that, the permissions for this key id should be set inside permissioning contract of secret store.
+For the sample contract method function `addKey(address[] users, bytes32 key)` should be called with key id and list of the adresses required the permission to use the key.
 
 # Parity arguments
 All parameters required for using private transactions functionality provided as Parity launch parameters.
