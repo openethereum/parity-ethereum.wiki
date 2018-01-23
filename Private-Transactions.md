@@ -42,7 +42,7 @@ The following steps need to be performed in order to setup the private network b
 0) (Pre-requisite) Contracts registry must be deployed for the network
 
 1) Secret store permissioning contract should be added into contracts registry
-Example of the trivial permissioning contract is placed here: _TBD_LINK_
+Example of the trivial permissioning contract is placed [here](https://gist.github.com/grbIzl/14541e57f50b3ceae9831512c8234624)
 The only requirement for such a contract is existing of 
 
 `function checkPermissions(address user, bytes32 document) constant returns (bool) {} `
