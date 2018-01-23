@@ -131,7 +131,7 @@ Methods:
 
 Returns a transaction for deployment of the private contract. The transaction should be signed and sent for the deployment.  
 #### Parameters  
-`num: BlockNumber` -   
+`num: BlockNumber` - integer block number, or the string `'latest'`, `'earliest'` or `'pending'`   
 `request: Bytes` - signed transaction for contract's creation (in hex)  
 `validators: Vec<H160>` - list of validator accounts for this contract  
 `gas_price: U256` - gas price for the transaction   
@@ -161,7 +161,7 @@ Sends a private transaction (see Private Transactions Flow for details of implem
 ### `private_call`.  
 View encrypted data of the private contract. The resulted call will be made internally.  
 #### Parameters  
-`num: BlockNumber`  
+`num: BlockNumber` - integer block number, or the string `'latest'`, `'earliest'` or `'pending'`  
 `request: CallRequest` - signed regular transaction (in hex)  
 
 ### `private_contract_key`.
