@@ -16,15 +16,13 @@ In order to modify the encrypted state of the private contract the user needs to
 
 1) Compose a regular transaction for calling corresponding methods of the contract:
 
-For example:
 `curl --data '{"method":"parity_composeTransaction","params":[{"from":"0xcf9e2287227c5cc5978e7bdbbdaf293fe4992a24","to":"0x52f5f1b8c785ab1c0e892b4c46b080fde9ad992b","data":"0xbc64b76d2a00000000000000000000000000000000000000000000000000000000000000"}],"id":1,"jsonrpc":"2.0"}' -H "Content-Type: application/json" -X POST localhost:8549`
 
 2) Sign the transaction
 
-3) Send signed transaction using private_sendTransaction API method
+3) Send signed transaction using private_sendTransaction API method:
 
-For example:
-curl --data '{"method":"private_sendTransaction","params":["0xf88407...1137"],"id":1,"jsonrpc":"2.0"}' -H "Content-Type: application/json" -X POST localhost:8549
+`curl --data '{"method":"private_sendTransaction","params":["0xf88407...1137"],"id":1,"jsonrpc":"2.0"}' -H "Content-Type: application/json" -X POST localhost:8549`
 Where "0xf88407...1137" is the signed transaction created on the previous step
 
 The next flow is shown on the picture below:
