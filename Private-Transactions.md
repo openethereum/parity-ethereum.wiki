@@ -1,4 +1,5 @@
-1) Solution's description
+# Solution's description
+
 1.1) Overall system architecture
 Private transactions system implements a solution allowing to store, modify and view encrypted data (state) using Ethereum blokchain. 
 The system contains the following major components.
@@ -30,7 +31,7 @@ FlowImage.png
 1.3) Current limitations:
 - Only one private transactions per block per contract allowed
 
-2) Setup of the private network
+# Setup of the private network
 The following steps need to be executed in order to setup the private network based on Parity:
 (Pre-requisite) Contracts registry must be deployed for the network
 
@@ -77,7 +78,7 @@ After that the permissions for this key id should be set inside permissioning co
 
 For the sample contract method function addKey(address[] users, bytes32 key) should be called with key id and list of the adressed required the permission to use the key
 
-3) Parity arguments
+# Parity arguments
 All parameters required for using private transactions functionality provided as Parity launch parameters.
 
 --private-signer=[ACCOUNT]
@@ -103,7 +104,7 @@ Example of usage:
 ~/parity/parity --config "/chain/config.toml" --author "0x7ffbe3512782069be388f41be4d8eb350672d3a5" --engine-signer "0x7ffbe3512782069be388f41be4d8eb350672d3a5" --private-validators "0x7ffbe3512782069be388f41be4d8eb350672d3a5" --private-account "0x7ffbe3512782069be388f41be4d8eb350672d3a5" --private-sstore-url "http://secretstore:8082" --private-passwords "/parity/password.txt"
 
 
-4) RPC API
+# RPC API
 Several RPC methods were added in order to access private transactions functionality. For usage private api has to be included into apis block in configuration:
 [rpc]
 apis = ["web3", "eth", "net", "personal", "parity", "parity_set", "traces", "rpc", "parity_accounts", "private"]
