@@ -85,22 +85,22 @@ For the sample contract method `addKey(address[] users, bytes32 key)` should be 
 # Parity arguments
 All parameters required for using private transactions functionality provided as Parity launch parameters.
 
---private-signer=[ACCOUNT]
-Account for signing public transaction created upon verified private transaction.
+- `--private-signer=[ACCOUNT]`.
+Account for signing public transaction created upon verified private transaction. This account will be used on the last step of the flow (see above) in order to sign the result public transaction for changing state.
 
---private-validators=[ACCOUNTS]
+- `--private-validators=[ACCOUNTS]`.
 List of the accounts used for validating private transactions. ACCOUNTS is a comma-delimited list of addresses.
 
---private-account=[ACCOUNT]
-Account used for signing requests to secret store.
+- `--private-account=[ACCOUNT]`.
+Account used for signing requests to secret store. These accounts should have access to contract's key. So they should be specified during private transactions system setup in permissioning contract. All nodes (senders and validators) participating in private transactions system must have this account setup in order to encrypt\decrypt the data.
 
---private-sstore-url=[URL]
+- `--private-sstore-url=[URL]`.
 Secret store URL used for encrypting private transactions.
 
---private-sstore-threshold=[NUM]
+- `--private-sstore-threshold=[NUM]`.
 Specify secret store threshold used for encrypting private transactions (see Secret Store documentation for details).
 
---private-passwords=[FILE]...
+- `--private-passwords=[FILE]...`
 Path to the file containing passwords for unlocking accounts (signer, private account, validators)
 
 Example of usage:
