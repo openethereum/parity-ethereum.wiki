@@ -111,7 +111,7 @@ Example of usage:
 # RPC API
 Several RPC methods were added in order to access private transactions functionality. For usage, private api has to be included into apis block in configuration:
 
-`[rpc]`
+`[rpc]`  
 `apis = ["web3", "eth", "net", "personal", "parity", "parity_set", "traces", "rpc", "parity_accounts", "private"]`
 
 Methods:
