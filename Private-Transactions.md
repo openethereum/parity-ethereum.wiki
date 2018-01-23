@@ -109,44 +109,46 @@ Example of usage:
 
 
 # RPC API
-Several RPC methods were added in order to access private transactions functionality. For usage private api has to be included into apis block in configuration:
+Several RPC methods were added in order to access private transactions functionality. For usage, private api has to be included into apis block in configuration:
+
 `[rpc]`
 `apis = ["web3", "eth", "net", "personal", "parity", "parity_set", "traces", "rpc", "parity_accounts", "private"]`
 
 Methods:
-private_composeDeploymentTransaction(num: BlockNumber, request: Bytes, validators: Vec<H160>, nonce: U256, gas_price: U256) -> PrivateTransactionReceiptAndTransaction
-Returns a transaction for deployment of the private contract. The transaction should be signed and sent for the deployment
+
+- `private_composeDeploymentTransaction(num: BlockNumber, request: Bytes, validators: Vec<H160>, nonce: U256, gas_price: U256) -> PrivateTransactionReceiptAndTransaction`
+
+Returns a transaction for deployment of the private contract. The transaction should be signed and sent for the deployment.
 num: BlockNumber - 
 request: Bytes - signed transaction for contract's creation (in hex)
 validators: Vec<H160> - list of validator accounts for this contract
-gas_price: U256 - 
+gas_price: U256 - gas price for the transaction 
 
-Returning types:
-pub struct PrivateTransactionReceiptAndTransaction {
-	/// Receipt
-	pub receipt: PrivateTransactionReceipt,
-	/// Transaction
-	pub transaction: TransactionRequest,
-}
+Returning data:
+`pub struct PrivateTransactionReceiptAndTransaction {`
+`/// Receipt`
+`pub receipt: PrivateTransactionReceipt,`
+`/// Transaction`
+`pub transaction: TransactionRequest,`
+`}`
 
-pub struct PrivateTransactionReceipt {
-	/// Transaction Hash
-	pub transaction_hash: H256,
-	/// Private contract address
-	pub contract_address: Option<H160>,
-	/// Status code
-	pub status_code: u8,
-}
+`pub struct PrivateTransactionReceipt {`
+`/// Transaction Hash`
+`pub transaction_hash: H256,`
+`/// Private contract address`
+`pub contract_address: Option<H160>,`
+`/// Status code`
+`pub status_code: u8,`
+`}`
 
-
-private_sendTransaction(request: Bytes)
+- `private_sendTransaction(request: Bytes)`.
 Sends a private transaction (see Private Transactions Flow for details of implementation)
-request: Bytes - signed regular transaction (in hex)
+request: Bytes - signed regular transaction (in hex).
 
-private_call(num: BlockNumber, request: CallRequest) -> Bytes
+- `private_call(num: BlockNumber, request: CallRequest) -> Bytes`.
 View encrypted data of the private contract. The resulted call will be made internally
 num: BlockNumber
 request: CallRequest - signed regular transaction (in hex)
 
-private_contract_key(contract_address: H160) -> H256
-Returns key id associated with the deployed contract
+- `private_contract_key(contract_address: H160) -> H256`.
+Returns key id associated with the deployed contract.
