@@ -33,7 +33,7 @@ The next steps of the flow are shown on the picture below:
 FlowImage.png
 
 ## Current limitations:
-- Only one private transactions per block per contract allowed
+- Only one private transaction per block per contract allowed
 
 # Setup of the private network
 The following steps need to be performed in order to setup the private network based on Parity client:
