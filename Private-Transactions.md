@@ -119,10 +119,10 @@ Methods:
 - `private_composeDeploymentTransaction(num: BlockNumber, request: Bytes, validators: Vec<H160>, nonce: U256, gas_price: U256) -> PrivateTransactionReceiptAndTransaction`
 
 Returns a transaction for deployment of the private contract. The transaction should be signed and sent for the deployment.  
-num: BlockNumber -   
-request: Bytes - signed transaction for contract's creation (in hex)  
-validators: Vec<H160> - list of validator accounts for this contract  
-gas_price: U256 - gas price for the transaction   
+`num: BlockNumber` -   
+`request: Bytes` - signed transaction for contract's creation (in hex)  
+`validators: Vec<H160>` - list of validator accounts for this contract  
+`gas_price: U256` - gas price for the transaction   
 
 Returning data:  
 `struct PrivateTransactionReceiptAndTransaction {`  
@@ -143,12 +143,12 @@ Returning data:
 
 - `private_sendTransaction(request: Bytes)`.
 Sends a private transaction (see Private Transactions Flow for details of implementation).  
-request: Bytes - signed regular transaction (in hex).  
+`request: Bytes` - signed regular transaction (in hex).  
 
 - `private_call(num: BlockNumber, request: CallRequest) -> Bytes`.  
 View encrypted data of the private contract. The resulted call will be made internally.  
-num: BlockNumber  
-request: CallRequest - signed regular transaction (in hex)  
+`num: BlockNumber`  
+`request: CallRequest` - signed regular transaction (in hex)  
 
 - `private_contract_key(contract_address: H160) -> H256`.
 Returns key id associated with the deployed contract.
