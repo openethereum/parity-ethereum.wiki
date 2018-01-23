@@ -135,7 +135,7 @@ Returns a transaction for deployment of the private contract. The transaction sh
 `validators: Vec<H160>` - list of validator accounts for this contract  
 `gas_price: U256` - gas price for the transaction   
 
-Returning data:  
+#### Returning data:  
 `struct PrivateTransactionReceiptAndTransaction {`  
 `/// Receipt`  
 `receipt: PrivateTransactionReceipt,`  
