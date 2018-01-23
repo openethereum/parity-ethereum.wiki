@@ -29,7 +29,7 @@ Here data value (0xbc64b76d2a000000000000000000000000000000000000000000000000000
 
 Where "0xf88407...1137" is the signed transaction created on the previous step
 
-The next flow is shown on the picture below:
+The next steps of the flow are shown on the picture below:
 
 FlowImage.png
 
@@ -37,10 +37,10 @@ FlowImage.png
 - Only one private transactions per block per contract allowed
 
 # Setup of the private network
-The following steps need to be executed in order to setup the private network based on Parity:
+The following steps need to be performed in order to setup the private network based on Parity client:
 (Pre-requisite) Contracts registry must be deployed for the network
 
-2.1) Secret store permissioning contract should be added into contracts registry
+1) Secret store permissioning contract should be added into contracts registry
 Example of the trivial permissioning contract is placed here: _TBD_LINK_
 The only requirement for such a contract is existing of 
 
@@ -48,8 +48,8 @@ function checkPermissions(address user, bytes32 document) constant returns (bool
 
 in contract's ABI. It's up to the network administrator, how to define a logic for providing access to the keys inside this contract.
 
-2.2) Private contract should be deployed
-The example of the private contract can be found here: _TBD_LINK_
+2) Private contract should be deployed
+In the following example the same [sample contract](https://gist.github.com/arkpar/5c8fda407c491163a38aeb90c7fac1d2) will be used
 In order to deploy the private contract:
 2.2.1) Regular transaction with contract's code should be composed and signed
 For example:
@@ -72,7 +72,7 @@ The signed deployment transaction returned on the previous step should be deploy
 
 For example using eth_sendRawTransaction method
 
-2.3) Permissions for the key associated with the private contract should be specified
+3) Permissions for the key associated with the private contract should be specified
 In order to obtain key id associated with the contract use corresponding Private API method (that can be called locally).
 For example:
 curl --data '{"method":"private_contract_key","params":["0x52f5f1b8c785ab1c0e892b4c46b080fde9ad992b"],"id":1,"jsonrpc":"2.0"}' -H "Content-Type: application/json" -X POST localhost:8549
