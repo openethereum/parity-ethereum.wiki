@@ -11,7 +11,7 @@ Example system shown below. Nodes A and C have access to the contract's key. Nod
 
 SolutionImage.png
 
-##Flow description
+## Flow description
 In order to modify the encrypted state of the private contract the user needs to:
 
 1.2.1) Compose a regular transaction for calling corresponding methods of the contract:
@@ -28,7 +28,7 @@ The next flow is shown on the picture below:
 
 FlowImage.png
 
-##Current limitations:
+## Current limitations:
 - Only one private transactions per block per contract allowed
 
 # Setup of the private network
