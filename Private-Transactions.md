@@ -124,21 +124,21 @@ request: Bytes - signed transaction for contract's creation (in hex)
 validators: Vec<H160> - list of validator accounts for this contract
 gas_price: U256 - gas price for the transaction 
 
-Returning data:
-`pub struct PrivateTransactionReceiptAndTransaction {`  
+Returning data:  
+`struct PrivateTransactionReceiptAndTransaction {`  
 `/// Receipt`  
-`pub receipt: PrivateTransactionReceipt,`  
+`receipt: PrivateTransactionReceipt,`  
 `/// Transaction`  
-`pub transaction: TransactionRequest,`  
+`transaction: TransactionRequest,`  
 `}`  
 
-`pub struct PrivateTransactionReceipt {`  
+`struct PrivateTransactionReceipt {`  
 `/// Transaction Hash`  
-`pub transaction_hash: H256,`  
+`transaction_hash: H256,`  
 `/// Private contract address`  
-`pub contract_address: Option<H160>,`  
+`contract_address: Option<H160>,`  
 `/// Status code`  
-`pub status_code: u8,`  
+`status_code: u8,`  
 `}`  
 
 - `private_sendTransaction(request: Bytes)`.
