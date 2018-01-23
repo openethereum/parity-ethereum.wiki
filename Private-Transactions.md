@@ -1,6 +1,6 @@
 # Solution's description
 
-1.1) Overall system architecture
+## Overall system architecture
 Private transactions system implements a solution allowing to store, modify and view encrypted data (state) using Ethereum blokchain. 
 The system contains the following major components.
 - Parity nodes. Among them the special nodes Validators are specified, which are used for validating the private transactions. The system uses special message with encrypted data in order to communicate between nodes.
@@ -11,7 +11,7 @@ Example system shown below. Nodes A and C have access to the contract's key. Nod
 
 SolutionImage.png
 
-1.2) Flow description
+##Flow description
 In order to modify the encrypted state of the private contract the user needs to:
 
 1.2.1) Compose a regular transaction for calling corresponding methods of the contract:
@@ -28,7 +28,7 @@ The next flow is shown on the picture below:
 
 FlowImage.png
 
-1.3) Current limitations:
+##Current limitations:
 - Only one private transactions per block per contract allowed
 
 # Setup of the private network
