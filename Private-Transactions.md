@@ -127,7 +127,7 @@ Several RPC methods were added in order to access private transactions functiona
 
 Methods:
 
-- `private_composeDeploymentTransaction(num: BlockNumber, request: Bytes, validators: Vec<H160>, nonce: U256, gas_price: U256) -> PrivateTransactionReceiptAndTransaction`
+### `private_composeDeploymentTransaction`
 
 Returns a transaction for deployment of the private contract. The transaction should be signed and sent for the deployment.  
 #### Parameters  
@@ -153,16 +153,18 @@ Returns a transaction for deployment of the private contract. The transaction sh
 `status_code: u8,`  
 `}`  
 
-- `private_sendTransaction(request: Bytes)`.
+### `private_sendTransaction`.
 Sends a private transaction (see Private Transactions Flow for details of implementation).  
 #### Parameters  
 `request: Bytes` - signed regular transaction (in hex).  
 
-- `private_call(num: BlockNumber, request: CallRequest) -> Bytes`.  
+### `private_call`.  
 View encrypted data of the private contract. The resulted call will be made internally.  
 #### Parameters  
 `num: BlockNumber`  
 `request: CallRequest` - signed regular transaction (in hex)  
 
-- `private_contract_key(contract_address: H160) -> H256`.
+### `private_contract_key`.
 Returns key id associated with the deployed contract.
+#### Parameters  
+`contract_address: H160` - address of the private contract  
