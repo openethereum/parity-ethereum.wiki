@@ -125,21 +125,21 @@ validators: Vec<H160> - list of validator accounts for this contract
 gas_price: U256 - gas price for the transaction 
 
 Returning data:
-`pub struct PrivateTransactionReceiptAndTransaction {`
-`/// Receipt`
-`pub receipt: PrivateTransactionReceipt,`
-`/// Transaction`
-`pub transaction: TransactionRequest,`
-`}`
+`pub struct PrivateTransactionReceiptAndTransaction {`  
+`/// Receipt`  
+`pub receipt: PrivateTransactionReceipt,`  
+`/// Transaction`  
+`pub transaction: TransactionRequest,`  
+`}`  
 
-`pub struct PrivateTransactionReceipt {`
-`/// Transaction Hash`
-`pub transaction_hash: H256,`
-`/// Private contract address`
-`pub contract_address: Option<H160>,`
-`/// Status code`
-`pub status_code: u8,`
-`}`
+`pub struct PrivateTransactionReceipt {`  
+`/// Transaction Hash`  
+`pub transaction_hash: H256,`  
+`/// Private contract address`  
+`pub contract_address: Option<H160>,`  
+`/// Status code`  
+`pub status_code: u8,`  
+`}`  
 
 - `private_sendTransaction(request: Bytes)`.
 Sends a private transaction (see Private Transactions Flow for details of implementation)
