@@ -80,7 +80,7 @@ In order to obtain key id associated with the contract use corresponding Private
 
 Where 0x52f5f1b8c785ab1c0e892b4c46b080fde9ad992b is contract's address returned in 2.2 step (see API description for details).
 After that, the permissions for this key id should be set inside permissioning contract of secret store.
-For the sample contract method function `addKey(address[] users, bytes32 key)` should be called with key id and list of the adresses required the permission to use the key.
+For the sample contract method `addKey(address[] users, bytes32 key)` should be called with key id and list of the adresses required the permission to use the key.
 
 # Parity arguments
 All parameters required for using private transactions functionality provided as Parity launch parameters.
