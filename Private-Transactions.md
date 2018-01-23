@@ -4,9 +4,10 @@
 Private transactions system implements a solution allowing to store, modify and view encrypted data (state) using Ethereum blokchain. 
 The system contains the following major components.
 - Parity nodes. Among them the special nodes Validators are specified, which are used for validating the private transactions. The system uses special message with encrypted data in order to communicate between nodes.
-- Private contract. A special contract describing business logic of the system, storing encrypted data and specifying validators. By nature it's a regular smart contract publicly available. The only difference is encrypted state (set in constructor). Once the contract's is deployed the only changes available for its state are approved by validators. The example of such contract can be found: _TBD_LINK_
+- Private contract. A special contract describing business logic of the system, storing encrypted data and specifying validators. By nature it's a regular smart contract publicly available. The only difference is encrypted state (set in constructor). Once the contract's is deployed the only changes available for its state are approved by validators. The example of such contract can be found: [here](https://gist.github.com/arkpar/5c8fda407c491163a38aeb90c7fac1d2)
 - Secret store nodes. Deployed secret store used for creating and providing access to the key. With every private contract one key is associated, which used to encrypt all data (state and messages)
 - Permissioning contract. A special contract deployed in the registry (see details in setup chapter) specifying which nodes have access to contract's key
+
 Example system shown below. Nodes A and C have access to the contract's key. Node C is specified as validator for the system.
 
 SolutionImage.png
