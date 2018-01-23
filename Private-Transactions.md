@@ -19,7 +19,7 @@ In order to modify the encrypted state of the private contract the user needs to
 
 `curl --data '{"method":"parity_composeTransaction","params":[{"from":"0xcf9e2287227c5cc5978e7bdbbdaf293fe4992a24","to":"0x52f5f1b8c785ab1c0e892b4c46b080fde9ad992b","data":"0xbc64b76d2a00000000000000000000000000000000000000000000000000000000000000"}],"id":1,"jsonrpc":"2.0"}' -H "Content-Type: application/json" -X POST localhost:8549`
 
-Here data value (0xbc64b76d2a00000000000000000000000000000000000000000000000000000000000000) corresponds to the call of SetState method of example contract with 42 parameter passed.
+data value (0xbc64b76d2a00000000000000000000000000000000000000000000000000000000000000) corresponds to the call of SetState method of example contract with 42 parameter passed.
 
 2) Sign the transaction
 
