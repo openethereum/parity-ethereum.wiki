@@ -38,6 +38,7 @@ FlowImage.png
 
 ## Current limitations:
 - Only one private transaction per block per contract allowed (since pending state is not implemented for private transactions yet)
+- Current implementation requires verification of the private transaction by all validators in the system
 
 # Setup of the private network
 The following steps need to be performed in order to setup a chain with private transactions using on Parity client:
