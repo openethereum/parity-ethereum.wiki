@@ -2,11 +2,11 @@
 
 ## Overall system architecture
 Private transactions system implements a solution allowing to store, modify and view encrypted data (state) using Ethereum blokchain. 
-The system contains the following major components.
-- Parity nodes. Among them the special nodes Validators are specified, which are used for validating the private transactions. The system uses special message with encrypted data in order to communicate between nodes.
-- Private contract. A special contract describing business logic of the system, storing encrypted data and specifying validators. By nature it's a regular smart contract publicly available. The only difference is encrypted state (set in constructor). Once the contract's is deployed the only changes available for its state are approved by validators. The example of such contract can be found: [here](https://gist.github.com/arkpar/5c8fda407c491163a38aeb90c7fac1d2)
-- Secret store nodes. Deployed secret store used for creating and providing access to the key. With every private contract one key is associated, which used to encrypt all data (state and messages between nodes)
-- Permissioning contract. A special contract deployed in the registry (see details in setup chapter) specifying which nodes have access to contract's key
+The system contains the following major components:
+- Parity nodes. Among them the special nodes Validators are specified, which are used for validating the private transactions. The system uses special messages with encrypted data in order to communicate between nodes.
+- Private contract. A special smart contract, that describes business logic of the system, stores encrypted data and specifies validators. Naturally it's a regular smart contract publicly available. The only difference is existence of encrypted state in it (initialized in contract's constructor). After the contract's deployment the only changes available for its state must be approved by validators. The example of such contract can be found: [here](https://gist.github.com/arkpar/5c8fda407c491163a38aeb90c7fac1d2)
+- Secret store nodes. Deployed secret store used for creating and providing access to the key. With every private contract one key is associated, which is used to encrypt all data (state and messages between nodes)
+- Permissioning contract. A smart contract, that is deployed and specified in the chain's registry (see details in setup chapter), describing which nodes have access to contract's key
 
 Example system shown below. Nodes A and C have access to the contract's key. Node C is specified as validator for the system.
 
@@ -37,12 +37,12 @@ The next steps of the flow are shown on the picture below:
 FlowImage.png
 
 ## Current limitations:
-- Only one private transaction per block per contract allowed
+- Only one private transaction per block per contract allowed (since pending state is not implemented for private transactions yet)
 
 # Setup of the private network
-The following steps need to be performed in order to setup the private network based on Parity client:
+The following steps need to be performed in order to setup a chain with private transactions using on Parity client:
 
-0) (Pre-requisite) Contracts registry must be deployed for the network.
+0) (Pre-requisite) Contracts registry must be deployed for the chain.
 1) Secret store permissioning contract should be deployed and its address added into contracts registry under **secretstore_acl_checker** name.
 Example of the trivial permissioning contract is placed [here](https://gist.github.com/grbIzl/14541e57f50b3ceae9831512c8234624)
 The only requirement for such a contract is existing of 
@@ -71,18 +71,18 @@ The result transaction should be signed.
 curl --data '{"method":"private_composeDeploymentTransaction","params":["pending", "0xf9014203...ba4a30127e29774d15b1e12be", ["0x7ffbe3512782069be388f41be4d8eb350672d3a5"], "0x0"],"id":1,"jsonrpc":"2.0"}' -H "Content-Type: application/json" -X POST localhost:8549`
 ```
 
-Where "0xf9014203...ba4a30127e29774d15b1e12be" is signed transaction created on previous step. 
+Where "0xf9014203...ba4a30127e29774d15b1e12be" is signed transaction created on the previous step. 
 This method returns a deployment transaction, which should be signed as well.
 
-The detailed description of the parameters see in API section.
+The detailed description of method's parameters see in API section.
 
 2.3) Deployment transaction should deployed on the blockchain.
-The signed deployment transaction returned on the previous step should be deployed to the blockchain.
+The signed deployment transaction returned on the previous step should be deployed in the blockchain (sent and mined).
 
 For example, using eth_sendRawTransaction method.
 
-3) Permissions for the key associated with the private contract should be specified.
-In order to obtain key id associated with the contract use corresponding Private API method (that can be called locally):
+3) Permissions for the key, associated with the private contract, should be specified.
+In order to obtain key id, associated with the contract, use corresponding Private API method (that can be called locally):
 
 ```bash
 curl --data '{"method":"private_contract_key","params":["0x52f5f1b8c785ab1c0e892b4c46b080fde9ad992b"],"id":1,"jsonrpc":"2.0"}' -H "Content-Type: application/json" -X POST localhost:8549
@@ -90,19 +90,19 @@ curl --data '{"method":"private_contract_key","params":["0x52f5f1b8c785ab1c0e892
 
 Where 0x52f5f1b8c785ab1c0e892b4c46b080fde9ad992b is contract's address returned in 2.2 step (see API description for details).
 After that, the permissions for this key id should be set inside permissioning contract of secret store.
-For the sample contract method `addKey(address[] users, bytes32 key)` should be called with key id and list of the adresses required the permission to use the key.
+For [the sample contract](https://gist.github.com/grbIzl/14541e57f50b3ceae9831512c8234624) method `addKey(address[] users, bytes32 key)` should be called with key id and list of the adresses required the permission to use the key.
 
 # Parity arguments
-All parameters required for using private transactions functionality provided as Parity launch parameters.
+All parameters required for usage of private transactions functionality provided via Parity launch arguments.
 
 - `--private-signer=[ACCOUNT]`.
-Account for signing public transaction created upon verified private transaction. This account will be used on the last step of the flow (see above) in order to sign the result public transaction for changing state.
+Account for signing public transaction, created in terms of verified private transaction. This account will be used on the last step of the flow (see above) in order to sign the result public transaction for changing state.
 
 - `--private-validators=[ACCOUNTS]`.
 List of the accounts used for validating private transactions. ACCOUNTS is a comma-delimited list of addresses.
 
 - `--private-account=[ACCOUNT]`.
-Account used for signing requests to secret store. These accounts should have access to contract's key. So they should be specified during private transactions system setup in permissioning contract. All nodes (senders and validators) participating in private transactions system must have this account setup in order to encrypt\decrypt the data.
+Account used for signing requests to secret store. This account should have access to contract's key. So it should be specified during private transactions system setup in permissioning contract. All nodes (senders and validators), participating in private transactions system, must have this account setup in order to encrypt\decrypt the data.
 
 - `--private-sstore-url=[URL]`.
 Secret store URL used for encrypting private transactions.
