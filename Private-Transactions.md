@@ -34,7 +34,7 @@ Where "0xf88407...1137" is the signed transaction created on the previous step
 
 The next steps of the flow are shown on the picture below:
 
-[[images/private-transactions-flow.png]]
+![private-transactions-flow](images/private-transactions-flow.png)
 
 ## Current limitations:
 - Only one private transaction per block per contract allowed (since pending state is not implemented for private transactions yet)
