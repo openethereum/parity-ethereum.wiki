@@ -10,7 +10,7 @@ The system contains the following major components:
 
 Example system shown below. Nodes A and C have access to the contract's key. Node C is specified as validator for the system.
 
-SolutionImage.png
+![private-transactions-solution](images/private-transactions-solution.png)
 
 ## Flow description
 In order to modify the encrypted state of the private contract the user needs to:
@@ -34,7 +34,7 @@ Where "0xf88407...1137" is the signed transaction created on the previous step
 
 The next steps of the flow are shown on the picture below:
 
-FlowImage.png
+![private-transactions-flow](images/private-transactions-flow.png)
 
 ## Current limitations:
 - Only one private transaction per block per contract allowed (since pending state is not implemented for private transactions yet)
