@@ -153,18 +153,18 @@ Returns a transaction for deployment of the private contract. The transaction sh
 `status_code: u8,`  
 `}`  
 
-### `private_sendTransaction`.
+### `private_sendTransaction`  
 Sends a private transaction (see Private Transactions Flow for details of implementation).  
 #### Parameters  
 `request: Bytes` - signed regular transaction (in hex).  
 
-### `private_call`.  
+### `private_call`  
 View encrypted data of the private contract. The resulted call will be made internally.  
 #### Parameters  
 `num: BlockNumber` - integer block number, or the string `'latest'`, `'earliest'` or `'pending'`  
 `request: CallRequest` - signed regular transaction (in hex)  
 
-### `private_contract_key`.
+### `private_contract_key`  
 Returns key id associated with the deployed contract.
 #### Parameters  
 `contract_address: H160` - address of the private contract  
